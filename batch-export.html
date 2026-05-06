@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Batch SVG Export</title>
+  <script src="vendor/p5-1.4.0.js"></script>
+  <script src="vendor/p5.sound-1.4.0.min.js"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #111;
+      color: #fff;
+      font: 14px/1.4 sans-serif;
+    }
+
+    #status {
+      position: fixed;
+      left: 12px;
+      bottom: 12px;
+      padding: 8px 10px;
+      background: rgba(0, 0, 0, 0.75);
+    }
+  </style>
+</head>
+<body>
+  <div id="status">Preparing export...</div>
+  <script src="sketch.js"></script>
+  <script src="batch-export.js"></script>
+</body>
+</html>

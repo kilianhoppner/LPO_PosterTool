@@ -1,0 +1,156 @@
+@font-face {
+  font-family: "ABC Gravity Edu";
+  src: url("typeface/ABCGravityVariableEdu-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+canvas {
+  display: block;
+}
+
+.media-player {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  width: min(232px, calc(100vw - 32px));
+  height: 30px;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: #000000;
+  color: #ffffff;
+  font-family: "ABC Gravity Edu", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+}
+
+.media-player:focus-visible,
+.save-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.media-player__control {
+  flex: 0 0 20%;
+  min-width: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.35);
+  box-sizing: border-box;
+  transition: background 120ms ease;
+}
+
+.media-player:hover .media-player__control,
+.media-player:focus-visible .media-player__control,
+.save-button:hover {
+  background: #2f2f2f;
+}
+
+.media-player__icon {
+  position: relative;
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+
+.media-player__icon::before {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 2px;
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid #ffffff;
+}
+
+.media-player.is-playing .media-player__icon::before {
+  top: 1px;
+  left: 2px;
+  width: 3px;
+  height: 10px;
+  border: 0;
+  background: #ffffff;
+}
+
+.media-player.is-playing .media-player__icon::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 8px;
+  width: 3px;
+  height: 10px;
+  background: #ffffff;
+}
+
+.media-player__title-viewport {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.media-player__title-track {
+  display: inline-flex;
+  white-space: nowrap;
+  transform: translateX(0);
+  will-change: transform;
+}
+
+.media-player__title-track span {
+  display: inline-block;
+  padding-left: 10px;
+  padding-right: 26px;
+}
+
+.media-player.is-playing .media-player__title-track {
+  animation: media-title-scroll 9s linear infinite;
+}
+
+.save-button {
+  position: fixed;
+  top: 50px;
+  right: 16px;
+  z-index: 10;
+  width: min(48px, calc(100vw - 32px));
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #000000;
+  color: #ffffff;
+  font-family: "ABC Gravity Edu", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  line-height: 28px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  appearance: none;
+}
+
+@keyframes media-title-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
